@@ -7,6 +7,7 @@ import os
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 
 # Executing this will load .env file, look for env variables in it, and load their values
 load_dotenv()
@@ -277,7 +278,7 @@ introduces others."
         input_variables=["information"], template=summary_template
     )
     # create an openAI chat model to interact with the gpt model
-    llm = ChatOpenAI(temperature=0, model="gpt-4o-mini")
+    llm = ChatOllama(temperature=0, model="gemma3:270m")
     # create a LangChain chain using LangChain Expression Language
     # 2 components combined: prompt template and llm
     chain = summary_prompt_template | llm
